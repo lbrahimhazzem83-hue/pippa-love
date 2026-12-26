@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بيبا</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --pink: #ff4d79;
+      --dark-pink: #c91f55;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: "Tahoma", "Arial", sans-serif;
+      color: #fff;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.18), transparent 22%),
+        radial-gradient(circle at 80% 80%, rgba(255,255,255,.12), transparent 25%),
+        linear-gradient(135deg, #ff8fa3, #e62f65 55%, #7d1745);
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255,255,255,.48);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) rotate(0deg); opacity: 0; }
+      12% { opacity: 1; }
+      to { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .content {
+      width: min(560px, 92vw);
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.38);
+      border-radius: 32px;
+      padding: clamp(28px, 7vw, 52px);
+      background: rgba(255,255,255,.12);
+      box-shadow: 0 24px 70px rgba(91, 10, 43, .28);
+      backdrop-filter: blur(12px);
+    }
+
+    .big-heart {
+      display: inline-block;
+      font-size: clamp(56px, 16vw, 86px);
+      filter: drop-shadow(0 10px 18px rgba(164, 25, 75, .35));
+      animation: beat 1.1s ease-in-out infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(46px, 12vw, 78px);
+      line-height: 1;
+      text-shadow: 0 6px 20px rgba(91, 10, 43, .22);
+    }
+
+    p {
+      margin: 18px 0 28px;
+      font-size: clamp(18px, 4vw, 24px);
+      line-height: 1.8;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 26px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+
+    button:hover { transform: translateY(-3px); }
+
+    #yes {
+      color: var(--dark-pink);
+      background: #fff;
+      box-shadow: 0 10px 28px rgba(94, 13, 47, .24);
+    }
+
+    #no {
+      color: #fff;
+      background: rgba(123, 21, 68, .6);
+    }
+
+    .message {
+      min-height: 34px;
+      margin: 22px 0 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <main class="card">
+    <section class="content">
+      <div class="big-heart">♥</div>
+      <h1>بيبا</h1>
+      <p>إنتي أجمل حاجة حصلت في حياتي 💗</p>
+    </section>
+  </main>
+
+  <script>
+    const hearts = document.getElementById("hearts");
+    for (let i = 0; i < 24; i++) {
+      const heart = document.createElement("span");
+      heart.className = "heart";
+      heart.textContent = i % 3 === 0 ? "♥" : "❤";
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.fontSize = `${14 + Math.random() * 28}px`;
+      heart.style.animationDuration = `${6 + Math.random() * 8}s`;
+      heart.style.animationDelay = `${Math.random() * -10}s`;
+      hearts.appendChild(heart);
+    }
+
+  </script>
+</body>
+</html>
